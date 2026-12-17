@@ -1,0 +1,67 @@
+{
+    "meta": {
+        "name": "openaq-api",
+        "website": "/",
+        "page": 1,
+        "limit": 100,
+        "found": 1
+    },
+    "results": [
+        {
+            "id": 23747,
+            "name": "pm25 µg/m³",
+            "parameter": {
+                "id": 2,
+                "name": "pm25",
+                "units": "µg/m³",
+                "displayName": "PM2.5"
+            },
+            "datetimeFirst": {
+                "utc": "2019-05-22T22:00:00Z",
+                "local": "2019-05-23T03:00:00+05:00"
+            },
+            "datetimeLast": {
+                "utc": "2025-03-04T12:00:00Z",
+                "local": "2025-03-04T17:00:00+05:00"
+            },
+            "coverage": {
+                "expectedCount": 1,
+                "expectedInterval": "01:00:00",
+                "observedCount": 46937,
+                "observedInterval": "46937:00:00",
+                "percentComplete": 4693700.0,
+                "percentCoverage": 4693700.0,
+                "datetimeFrom": {
+                    "utc": "2019-05-22T22:00:00Z",
+                    "local": "2019-05-23T03:00:00+05:00"
+                },
+                "datetimeTo": {
+                    "utc": "2025-03-04T12:00:00Z",
+                    "local": "2025-03-04T17:00:00+05:00"
+                }
+            },
+            "latest": {
+                "datetime": {
+                    "utc": "2025-03-04T12:00:00Z",
+                    "local": "2025-03-04T17:00:00+05:00"
+                },
+                "value": 62.0,
+                "coordinates": {
+                    "latitude": 24.8415,
+                    "longitude": 67.0091
+                }
+            },
+            "summary": {
+                "min": -999.0,
+                "q02": null,
+                "q25": null,
+                "median": null,
+                "q75": null,
+                "q98": null,
+                "max": 985.0,
+                "avg": 47.20345064942854,
+                "sd": null
+            }
+        }
+    ]
+}
