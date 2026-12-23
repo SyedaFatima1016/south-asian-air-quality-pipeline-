@@ -317,14 +317,16 @@ def analyze_weekly_pm25(weekly):
 
     print("\nWeekly PM2.5 averages:")
     print(
-        pm25[
-            [
-                "city",
-                "week_start",
-                "weekly_mean",
-                "days_available"
-            ]
-        ].round(2).to_string(index=False)
+    pm25[
+        [
+            "city",
+            "week_start",
+            "weekly_mean",
+            "days_available"
+        ]
+    ].assign(
+        weekly_mean=lambda x: x["weekly_mean"].round(2)
+    ).to_string(index=False)
     )
 
     plt.figure(figsize=(13, 7))

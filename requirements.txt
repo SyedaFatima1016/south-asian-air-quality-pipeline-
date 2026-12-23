@@ -8,3 +8,5 @@ matplotlib
 seaborn
 jupyter
 pytest
+streamlit
+plotly
