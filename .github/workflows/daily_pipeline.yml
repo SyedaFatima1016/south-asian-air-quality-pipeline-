@@ -1,0 +1,73 @@
+
+name: Daily Air Quality Pipeline
+
+on:
+  schedule:
+    - cron: "0 2 * * *" # Every day at 02:00 UTC (07:00 Pakistan time)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  run-pipeline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run hourly data ingestion
+        env:
+          OPENAQ_API_KEY: ${{ secrets.OPENAQ_API_KEY }}
+        run: python -m src.ingestion.fetch_all_measurements
+
+      - name: Flatten raw data
+        run: python -m src.cleaning.flatten_raw_data
+
+      - name: Validate data
+        run: python -m src.cleaning.validate_data
+
+      - name: Create clean dataset
+        run: python -m src.cleaning.create_clean_dataset
+
+      - name: Add quality indicators
+        run: python -m src.cleaning.add_quality_indicators
+
+      - name: Generate daily aggregations
+        run: python -m src.transformation.daily_aggregation
+
+      - name: Generate weekly aggregations
+        run: python -m src.transformation.weekly_aggregation
+
+      - name: Run exploratory analysis
+        run: python -m src.analysis.exploratory_analysis
+
+      - name: Save dashboard data to repository
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add -f data/processed/hourly_measurements_quality_checked.csv
+          git add -f data/aggregated/daily_city_averages.csv
+          git add -f data/aggregated/weekly_city_averages.csv
+          git add reports/
+
+          if git diff --cached --quiet; then
+            echo "No dashboard data changes to commit."
+          else
+            git commit -m "data: update daily air quality pipeline outputs"
+            git push
+          fi

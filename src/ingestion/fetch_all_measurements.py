@@ -9,7 +9,7 @@ from src.ingestion.openaq_client import OpenAQClient
 
 SENSORS_FILE = Path("data/reference/recent_sensors.json")
 
-DAYS_BACK = 2
+DAYS_BACK = 30
 API_LIMIT = 1000
 
 # Start with a controlled test.
